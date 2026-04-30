@@ -1,6 +1,7 @@
 // src/components/Navbar.jsx
 
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import logo from "../assets/logo.png";
 
 export default function Navbar() {
   const location = useLocation();
@@ -22,7 +23,7 @@ export default function Navbar() {
     <nav className="fixed top-0 z-[100] flex w-full items-center justify-between border-b border-[#222] bg-[#0a0a0a] px-[60px] py-6 max-md:px-5 max-md:py-4">
       <div className="tracking-[6px] text-white">
         <Link to="/">
-          <img src="/logo.png" alt="Spira" className="h-10 max-md:h-7" />
+          <img src={logo} alt="Spira" className="h-10 max-md:h-7 " />
         </Link>
       </div>
 

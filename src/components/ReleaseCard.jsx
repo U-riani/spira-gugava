@@ -25,14 +25,14 @@ export default function ReleaseCard({
   };
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className=" flex flex-col gap-3">
       <div className="relative">
         <iframe
           key={reloadKey}
           src={release.src}
           title={release.title}
           seamless={true}
-          className="min-h-autov w-full border-0 opacity-85 transition-opacity duration-300 hover:opacity-100"
+          className="min-h-[500px] w-full border-0 opacity-85 transition-opacity duration-300 hover:opacity-100"
         />
 
         {!isActive && (

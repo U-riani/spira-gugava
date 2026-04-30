@@ -17,7 +17,7 @@ export default function Home() {
     setActiveRelease(title);
   };
   return (
-    <>
+    <div>
       <section
         id="home"
         className="relative flex h-screen min-h-screen items-center justify-center overflow-hidden p-0"
@@ -36,7 +36,7 @@ export default function Home() {
 
       <section
         id="intro"
-        className="flex min-h-0 items-center justify-center border-b border-[#1a1a1a] px-[60px] py-[120px] max-md:px-5"
+        className="max-w-[1000px] mx-auto flex min-h-0 items-center justify-center border-b border-[#1a1a1a] px-[60px] py-[120px] max-md:px-5"
       >
         <Stagger className="flex max-w-[780px] flex-col gap-8 text-center">
           <p className="text-[17px] leading-[2] tracking-[0.5px] text-[#888]">
@@ -91,6 +91,6 @@ export default function Home() {
           </div>
         )}
       />
-    </>
+    </div>
   );
 }
