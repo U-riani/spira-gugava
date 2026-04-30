@@ -1,0 +1,110 @@
+/* my-app\src\index.css */
+@import "tailwindcss";
+
+@font-face {
+  font-family: "MyFont";
+  src: url("/fonts/ROCK.TTF") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #0a0a0a;
+  color: #e0e0e0;
+  font-family: "MyFont", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.nav-link {
+  border: 0;
+  background: transparent;
+  color: #888;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ffffff;
+}
+
+.slider-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #333;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.slider-btn:hover {
+  border-color: #fff;
+}
+
+.footer-link {
+  color: #555;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+}
+
+.stagger > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.stagger > *:nth-child(1) {
+  transition-delay: 0s;
+}
+
+.stagger > *:nth-child(2) {
+  transition-delay: 0.15s;
+}
+
+.stagger > *:nth-child(3) {
+  transition-delay: 0.3s;
+}
+
+.stagger > *:nth-child(4) {
+  transition-delay: 0.45s;
+}
+
+.stagger > *:nth-child(5) {
+  transition-delay: 0.6s;
+}
+
+.stagger.visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .nav-link {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
