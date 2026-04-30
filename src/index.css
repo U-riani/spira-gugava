@@ -44,14 +44,15 @@ body {
 }
 
 .slider-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid #333;
   background: transparent;
   color: #fff;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 18px;
   transition: border-color 0.3s;
+  touch-action: manipulation;
 }
 
 .slider-btn:hover {
@@ -74,7 +75,9 @@ body {
 .stagger > * {
   opacity: 0;
   transform: translateY(30px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
 }
 
 .stagger > *:nth-child(1) {
@@ -106,5 +109,26 @@ body {
   .nav-link {
     font-size: 10px;
     letter-spacing: 1px;
+  }
+
+  .slider-btn {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.bandcamp-embed {
+  width: 100%;
+}
+
+.bandcamp-embed iframe {
+  width: 100% !important;
+  height: 470px !important;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .bandcamp-embed iframe {
+    height: 430px !important;
   }
 }

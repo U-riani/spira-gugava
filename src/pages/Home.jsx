@@ -1,12 +1,21 @@
 // src/pages/Home.jsx
 
+import { useState } from "react";
 import HeroWave from "../components/HeroWave";
 import Slider from "../components/Slider";
 import Stagger from "../components/Stagger";
+import ReleaseCard from "../components/ReleaseCard";
 import { releases } from "../data/releases";
 import { podcasts } from "../data/podcasts";
 
 export default function Home() {
+  const [activeRelease, setActiveRelease] = useState(null);
+  const [previousRelease, setPreviousRelease] = useState(null);
+
+  const handleActivateRelease = (title) => {
+    setPreviousRelease(activeRelease);
+    setActiveRelease(title);
+  };
   return (
     <>
       <section
@@ -48,24 +57,15 @@ export default function Home() {
         title="Releases"
         items={releases}
         perPage={4}
-        gridClass="grid grid-cols-4 gap-6 max-md:grid-cols-1"
+        gridClass="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         renderItem={(release) => (
-          <div key={release.title} className="flex flex-col gap-3">
-            <iframe
-              src={release.src}
-              title={release.title}
-              seamless="true"
-              className="h-[450px] w-full border-0 opacity-85 transition-opacity duration-300 hover:opacity-100 max-md:h-[380px]"
-            />
-            <div>
-              <h3 className="text-[13px] uppercase tracking-[3px] text-white">
-                {release.title}
-              </h3>
-              <p className="mt-1 text-xs tracking-[2px] text-[#555]">
-                {release.artist}
-              </p>
-            </div>
-          </div>
+          <ReleaseCard
+            key={release.title}
+            release={release}
+            activeRelease={activeRelease}
+            previousRelease={previousRelease}
+            setActiveRelease={handleActivateRelease}
+          />
         )}
       />
 

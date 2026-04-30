@@ -15,7 +15,6 @@ export default function About() {
           </h1>
         </Stagger>
       </section>
-
       <section className="flex min-h-0 justify-center border-b border-[#1a1a1a] px-[60px] py-10 max-md:px-5">
         <Stagger className="max-w-[680px] text-center">
           <p className="mb-4 text-[15px] leading-[1.9] tracking-[0.5px] text-[#999]">
